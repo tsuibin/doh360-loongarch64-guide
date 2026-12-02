@@ -1,0 +1,13 @@
+[Unit]
+Description=Local DNS-to-DoH forwarder (360 DNS)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/.local/bin/doh360-proxy.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target
